@@ -1,93 +1,34 @@
 # Telecom Network Simulation
 
-> A telecommunications network infrastructure design, simulation, testing, and evaluation project.
+Cisco Packet Tracer ile temel Ethernet ağlarını ve IPv4 yönlendirmesini uygulamalı olarak inceleyen bir laboratuvar projesi. İlk iki laboratuvar tek bir LAN ile başlar ve iki farklı subnet’in bir router üzerinden haberleşmesine uzanır.
 
-## Overview
+## Laboratuvarlar
 
-This repository documents the incremental development of reproducible telecommunications and
-enterprise network scenarios using **Cisco Packet Tracer** and related networking tools.
+| Laboratuvar | Konu | Teknik belge | Simülasyon |
+| --- | --- | --- | --- |
+| 00 — Basic LAN Topology | Aynı subnet’te iletişim, ARP, ICMP, MAC tablosu ve STP | [Lab 00 belgesi](docs/00-basic-lan-topology.md) | [Lab 00 .pkt](simulations/00-basic-lan-topology.pkt) |
+| 01 — Inter-Network Routing | İki subnet, default gateway ve doğrudan bağlı rotalar | [Lab 01 belgesi](docs/01-inter-network-routing.md) | [Lab 01 .pkt](simulations/01-inter-network-routing.pkt) |
 
-The project begins with requirements, IPv4 addressing, and a basic LAN. Each sprint adds a
-verifiable layer such as VLANs, routing, services, security, redundancy, VoIP, QoS, IPv6,
-monitoring, troubleshooting, and performance evaluation. The final delivery will combine these
-layers into one tested central-office and branch-network scenario.
+## Laboratuvarı çalıştırma
 
-**Project status:** Sprint roadmap ready — Sprint 00-00 is next.
+Çalışma ortamı Cisco Packet Tracer 8.2.2 ve macOS ARM64’tür.
 
-## Planned Scope
+1. İlgili `.pkt` dosyasını Cisco Packet Tracer’da açın.
+2. Teknik belgedeki topolojiyi ve IP adresleme tablosunu cihazlarla karşılaştırın.
+3. PC üzerinde **Desktop → Command Prompt** bölümünden belgedeki `ping` komutlarını çalıştırın. Lab 01’de R1 CLI üzerinden `show ip route` ile bağlı ağları kontrol edin.
 
-- Requirements, device inventory, and architecture diagrams
-- IPv4/IPv6 addressing and subnetting
-- VLANs, trunking, STP, EtherChannel, and inter-VLAN routing
-- Static routing and OSPF
-- DHCP, DNS, NAT/PAT, and NTP
-- ACLs, network segmentation, and secure device management
-- Gateway/link redundancy and failure testing
-- IP telephony, voice VLANs, and QoS
-- Syslog, SNMP, and network visibility
-- Branch security and VPN/tunneling scenarios
-- Troubleshooting laboratories and performance reports
-- Final integrated Packet Tracer topology and technical report
+## Test durumu
 
-## Tools
+- **Lab 00:** PC0’dan PC1’e, R1’e ve SW1 yönetim adresine ICMP yanıtları alındı. SW1 testindeki ilk timeout için ARP olası bir açıklama. Paket yakalamasıyla doğrulama bekliyor.
+- **Lab 01:** R1’in iki connected ve iki local rotası doğrulandı. Kullanıcı ilk timeout’un ardından ping yanıtı aldığını bildirdi. Nicel ping sonuçları, `tracert` ve tekrar ping için çıktı kaydı bekleniyor.
+- İki kayıtlı `.pkt` dosyasının Packet Tracer’da ayrı ayrı açılıp yeniden test edilmesi bekleniyor.
 
-- Cisco Packet Tracer
-- Wireshark, where packet capture is applicable
-- Git and GitHub
-- Network diagrams, exported device configurations, and structured test reports
+## Proje dizinleri
 
-## Sprint Roadmap
+- [docs/](docs/) — Topolojiler, adresleme tabloları, IOS komutları ve test kayıtları.
+- [simulations/](simulations/) — Packet Tracer laboratuvar dosyaları.
+- [screenshots/](screenshots/) — Laboratuvar topolojilerinin ekran görüntüleri.
 
-The detailed roadmap contains 18 incremental sprints:
+## Sprint yol haritası
 
-| Phase | Sprints | Outcome |
-|---|---|---|
-| Foundation | 00-00 — 00-03 | Requirements, LAN, addressing, VLANs, Layer 2/3 foundation |
-| Routing & services | 00-04 — 00-06 | WAN, OSPF, DHCP, DNS, NAT/PAT, NTP |
-| Security & availability | 00-07 — 00-08 | ACL segmentation and gateway/link redundancy |
-| Telecom capabilities | 00-09 — 00-11 | VoIP, QoS, IPv6/dual-stack |
-| Operations | 00-12 — 00-14 | Hardening, monitoring, secure branch connectivity |
-| Validation & delivery | 00-15 — 00-17 | Troubleshooting, performance, final integration |
-
-See [docs/SPRINT_ROADMAP.md](docs/SPRINT_ROADMAP.md) for objectives, tasks, deliverables,
-dependencies, completion criteria, and project-wide acceptance tests.
-
-## Repository Convention
-
-Each implementation sprint should provide:
-
-- a versioned Packet Tracer `.pkt` topology;
-- an addressing and device inventory update;
-- exported router, switch, service, and security configurations;
-- at least one positive and one negative/failure test;
-- expected-versus-actual results;
-- documented Packet Tracer limitations;
-- a sprint note linked from the repository.
-
-Proposed structure:
-
-```text
-docs/        architecture, addressing, diagrams, and sprint notes
-topologies/  versioned Packet Tracer files
-configs/     exported device configurations
-tests/       connectivity, failure, security, and performance cases
-reports/     validation evidence and final reports
-```
-
-## First Sprint
-
-**Sprint 00-00 — Requirements and Architecture Contract**
-
-The first sprint will define the central site, branches, server, management, guest, and voice
-network requirements; device inventory; naming rules; Packet Tracer version; success criteria;
-and the initial logical/physical architecture.
-
-## Notes
-
-Simulation results are educational and must not be interpreted as production telecom performance
-or security guarantees. Real passwords, keys, customer information, or operator configurations
-must not be committed.
-
-## Maintainer
-
-Yunus Emre Kul
+Projenin VLAN, yönlendirme, ağ servisleri, güvenlik, VoIP ve son entegrasyon planı [sprint yol haritasında](https://github.com/EmreBEYS/Telecom-Network-Simulation/blob/main/docs/SPRINT_ROADMAP.md) yer alır.
