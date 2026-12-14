@@ -1,38 +1,215 @@
 # Telecom Network Simulation
 
-Cisco Packet Tracer ile temel Ethernet ağlarını ve IPv4 yönlendirmesini uygulamalı olarak inceleyen bir laboratuvar projesi. Laboratuvarlar temel LAN iletişiminden IPv4 yönlendirme, VLAN segmentasyonu ve Router-on-a-Stick mimarisiyle VLAN’lar arası iletişime uzanır.
+Cisco Packet Tracer kullanılarak telekomünikasyon ağlarının tasarımı, yapılandırılması, yönlendirilmesi, test edilmesi ve ağ arızalarının giderilmesi üzerine geliştirilen uygulamalı ağ mühendisliği projesidir.
 
-## Laboratuvarlar
+Proje, temel yerel ağ iletişiminden çok bölgeli telekomünikasyon omurgalarına kadar farklı ağ mimarilerini aşamalı olarak ele almaktadır.
 
-| Laboratuvar | Konu | Teknik belge | Simülasyon |
-| --- | --- | --- | --- |
-| 00 — Basic LAN Topology | Aynı subnet’te iletişim, ARP, ICMP, MAC tablosu ve STP | [Lab 00 belgesi](docs/00-basic-lan-topology.md) | [Lab 00 .pkt](simulations/00-basic-lan-topology.pkt) |
-| 01 — Inter-Network Routing | İki subnet, default gateway ve doğrudan bağlı rotalar | [Lab 01 belgesi](docs/01-inter-network-routing.md) | [Lab 01 .pkt](simulations/01-inter-network-routing.pkt) |
-| 02 — VLAN Segmentation | VLAN 10, 20, 30, access portları ve 802.1Q trunk | [Lab 02 belgesi](docs/02-vlan-segmentation.md) | [Lab 02 .pkt](simulations/02-vlan-segmentation.pkt) |
-| 03 — Inter-VLAN Routing | Router-on-a-Stick, alt arayüzler, gateway, ARP ve VLAN arıza giderme | [Lab 03 belgesi](docs/03-inter-vlan-routing.md) | [Lab 03 .pkt](simulations/03-inter-vlan-routing.pkt) |
+## Proje Amaçları
 
-## Laboratuvarı çalıştırma
+- Telekomünikasyon ağ mimarilerini öğrenmek.
+- Cisco IOS komutlarını uygulamalı olarak kullanmak.
+- IPv4 adreslendirme ve subnetting gerçekleştirmek.
+- VLAN ve ağ segmentasyonu oluşturmak.
+- Statik ve dinamik yönlendirme protokollerini uygulamak.
+- Ağ trafiğini analiz etmek.
+- Ağ arızalarını tespit etmek ve gidermek.
+- Teknik dokümantasyon ve test raporları hazırlamak.
 
-Çalışma ortamı Cisco Packet Tracer 8.2.2 ve macOS ARM64’tür.
+## Geliştirme Ortamı
 
-1. İlgili `.pkt` dosyasını Cisco Packet Tracer’da açın.
-2. Teknik belgedeki topolojiyi ve IP adresleme tablosunu cihazlarla karşılaştırın.
-3. PC üzerinde **Desktop → Command Prompt** bölümünden belgedeki `ping` komutlarını çalıştırın. Lab 01 ve 03’te router CLI üzerinden `show ip route` ile bağlı ağları kontrol edin. Lab 02 ve 03’te switch CLI üzerinden `show vlan brief` ve `show interfaces trunk` komutlarını kullanın.
+| Bileşen | Teknoloji |
+|---|---|
+| Ağ simülatörü | Cisco Packet Tracer |
+| İşletim sistemleri | Windows / macOS ARM64 |
+| Router | Cisco 2911 |
+| Switch | Cisco 2960-24TT |
+| Yapılandırma | Cisco IOS CLI |
+| Ağ protokolü | IPv4 |
+| Test araçları | ICMP, Ping, Traceroute |
+| Versiyon kontrolü | Git & GitHub |
+| Dokümantasyon | Markdown |
 
-## Test durumu
+## Tamamlanan Laboratuvarlar
 
-- **Lab 00:** PC0’dan PC1’e, R1’e ve SW1 yönetim adresine ICMP yanıtları alındı. SW1 testindeki ilk timeout için ARP olası bir açıklama. Paket yakalamasıyla doğrulama bekliyor.
-- **Lab 01:** R1’in iki connected ve iki local rotası doğrulandı. Kullanıcı ilk timeout’un ardından ping yanıtı aldığını bildirdi. Nicel ping sonuçları, `tracert` ve tekrar ping için çıktı kaydı bekleniyor.
-- **Lab 02:** VLAN segmentasyonu laboratuvarı tamamlandı; aynı VLAN iletişimi ve farklı VLAN izolasyonu test edildi.
-- **Lab 03:** Hatalı access port VLAN atamaları ve eksik gateway adresleri giderildi. Kullanıcı tarafından bildirilen nihai test sonuçları: 3/3 gateway, 3/3 aynı switch, 9/9 farklı switch ve 1/1 traceroute; toplam **16/16 (%100)** başarılı.
-- Kayıtlı `.pkt` dosyalarının bağımsız yeniden açılış testleri ayrıca doğrulanabilir.
+| Lab | Konu | Durum | Teknik Belge | Simülasyon |
+|---|---|---|---|---|
+| 00 | Basic LAN Topology | ✅ Completed | [Documentation](docs/00-basic-lan-topology.md) | [Simulation](simulations/00-basic-lan-topology.pkt) |
+| 01 | Inter-Network Routing | ✅ Completed | [Documentation](docs/01-inter-network-routing.md) | [Simulation](simulations/01-inter-network-routing.pkt) |
+| 02 | VLAN Segmentation | ✅ Completed | [Documentation](docs/02-vlan-segmentation.md) | [Simulation](simulations/02-vlan-segmentation.pkt) |
+| 03 | Inter-VLAN Routing | ✅ Completed | [Documentation](docs/03-inter-vlan-routing.md) | [Simulation](simulations/03-inter-vlan-routing.pkt) |
+| 04 | Static Routing | ✅ Completed | [Documentation](docs/04-static-routing.md) | [Simulation](simulations/04-static-routing.pkt) |
 
-## Proje dizinleri
+**Tamamlanan laboratuvar sayısı: 5**
 
-- [docs/](docs/) — Topolojiler, adresleme tabloları, IOS komutları ve test kayıtları.
-- [simulations/](simulations/) — Packet Tracer laboratuvar dosyaları.
-- [screenshots/](screenshots/) — Laboratuvar topolojilerinin ekran görüntüleri.
+**Son güncelleme: 14 Aralık 2026**
 
-## Sprint yol haritası
+## Laboratuvar Açıklamaları
 
-Projenin VLAN, yönlendirme, ağ servisleri, güvenlik, VoIP ve son entegrasyon planı [sprint yol haritasında](https://github.com/EmreBEYS/Telecom-Network-Simulation/blob/main/docs/SPRINT_ROADMAP.md) yer alır.
+### Lab 00 — Basic LAN Topology
+
+- Ethernet bağlantıları
+- ARP protokolü
+- ICMP iletişimi
+- MAC adres tablosu
+- Temel switch yapılandırması
+
+### Lab 01 — Inter-Network Routing
+
+- Farklı IPv4 ağları
+- Default gateway
+- Router arayüz yapılandırması
+- Directly connected routes
+- Ağlar arası paket iletimi
+
+### Lab 02 — VLAN Segmentation
+
+- VLAN 10, 20 ve 30
+- Access port yapılandırması
+- IEEE 802.1Q trunk
+- Broadcast domain segmentasyonu
+- VLAN izolasyonu
+
+### Lab 03 — Inter-VLAN Routing
+
+- Router-on-a-Stick
+- Router subinterfaces
+- VLAN'lar arası iletişim
+- Gateway yapılandırması
+- Trunk bağlantıları
+- VLAN arıza analizi
+
+### Lab 04 — Static Routing
+
+- Üç router ve üç bölgesel yerel ağ
+- Telekomünikasyon omurga ağı
+- Point-to-point WAN bağlantıları
+- /24 LAN ve /30 WAN adreslendirmesi
+- Statik yönlendirme tabloları
+- Uçtan uca bağlantı testleri
+- Traceroute analizi
+- WAN bağlantı kesintisi simülasyonu
+- Ağ bağlantısının yeniden sağlanması
+- Simülatör çökmesi sonrası konfigürasyon kurtarma
+
+![Lab 04 Static Routing Topology](screenshots/04-static-routing.png)
+
+## Test ve Doğrulama Sonuçları
+
+| Laboratuvar | Test kapsamı | Sonuç |
+|---|---|---|
+| Lab 00 | LAN, ARP ve ICMP iletişimi | Başarılı |
+| Lab 01 | Ağlar arası yönlendirme | Başarılı |
+| Lab 02 | VLAN iletişimi ve izolasyonu | Başarılı |
+| Lab 03 | Gateway, VLAN iletişimi ve traceroute | 16/16 başarılı |
+| Lab 04 | Statik yönlendirme | 6/6 başarılı |
+| Lab 04 | Uçtan uca ping testleri | 15/15 başarılı |
+| Lab 04 | Traceroute | Başarılı |
+| Lab 04 | WAN kesintisi simülasyonu | Başarılı |
+| Lab 04 | Ağ restorasyonu | Başarılı |
+| Lab 04 | Konfigürasyon kurtarma | Başarılı |
+
+Lab 00 ve Lab 01 için ayrıntılı sayısal test kayıtlarının tamamlanması gerekmektedir. Kaydedilen simülasyon dosyalarının bağımsız yeniden açılış testleri ayrıca gerçekleştirilebilir.
+
+## Ağ Arıza Analizi
+
+Proje kapsamında yalnızca çalışan ağ topolojileri oluşturulmamış, aynı zamanda çeşitli ağ sorunları incelenerek çözülmüştür.
+
+| Problem | Çözüm |
+|---|---|
+| Hatalı VLAN port ataması | Access port yapılandırmasının düzeltilmesi |
+| Eksik default gateway | Uç cihaz IP yapılandırmasının düzeltilmesi |
+| Geçersiz IOS komutu | Doğru cihaz ve CLI modunun kullanılması |
+| Statik rota kaybı | Yönlendirme tablolarının yeniden yapılandırılması |
+| WAN bağlantı kesintisi | Arayüz ve yönlendirme tablosu analizi |
+| Simülatör çökmesi | Konfigürasyon doğrulama ve kurtarma |
+
+## Kullanılan Cisco IOS Komutları
+
+```cisco
+show ip interface brief
+show ip route
+show running-config
+show startup-config
+show vlan brief
+show interfaces trunk
+show mac address-table
+ip route
+shutdown
+no shutdown
+write memory
+```
+
+## Proje Dizin Yapısı
+
+```text
+Telecom-Network-Simulation/
+├── docs/
+│   ├── 00-basic-lan-topology.md
+│   ├── 01-inter-network-routing.md
+│   ├── 02-vlan-segmentation.md
+│   ├── 03-inter-vlan-routing.md
+│   └── 04-static-routing.md
+│
+├── screenshots/
+│
+├── simulations/
+│   ├── 00-basic-lan-topology.pkt
+│   ├── 01-inter-network-routing.pkt
+│   ├── 02-vlan-segmentation.pkt
+│   ├── 03-inter-vlan-routing.pkt
+│   └── 04-static-routing.pkt
+│
+└── README.md
+```
+
+## Laboratuvarların Çalıştırılması
+
+1. Cisco Packet Tracer uygulamasını kurun.
+2. GitHub deposunu bilgisayarınıza klonlayın.
+3. `simulations` klasöründen ilgili `.pkt` dosyasını açın.
+4. `docs` klasöründeki teknik dokümantasyonu inceleyin.
+5. Router ve switch yapılandırmalarını doğrulayın.
+6. Ping ve traceroute testlerini gerçekleştirin.
+
+## Kazanılan Teknik Yetkinlikler
+
+- Network Engineering
+- Telecommunications Fundamentals
+- Network Topology Design
+- IPv4 Addressing & Subnetting
+- Cisco IOS Configuration
+- Layer 2 Switching
+- Layer 3 Routing
+- VLAN & Trunk Configuration
+- Static Routing
+- Network Troubleshooting
+- Network Failure Analysis
+- Configuration Recovery
+- Technical Documentation
+- Git Version Control
+
+## Gelecek Geliştirmeler
+
+- Dynamic Routing
+- RIP
+- OSPF
+- DHCP
+- DNS
+- NAT/PAT
+- Access Control Lists
+- Network Security
+- VoIP
+- Network Redundancy
+- Integrated Telecommunications Network
+
+## Geliştirici
+
+**Emre Kul**
+
+Computer Engineering — İnönü University
+
+GitHub: [EmreBEYS](https://github.com/EmreBEYS)
+
+## Project Status
+
+🟢 Active Development
