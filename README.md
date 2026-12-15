@@ -39,6 +39,8 @@ Proje, temel yerel ağ iletişiminden çok bölgeli telekomünikasyon omurgalar�
 | 03 | Inter-VLAN Routing | ✅ Completed | [Documentation](docs/03-inter-vlan-routing.md) | [Simulation](simulations/03-inter-vlan-routing.pkt) |
 | 04 | Static Routing | ✅ Completed | [Documentation](docs/04-static-routing.md) | [Simulation](simulations/04-static-routing.pkt) |
 
+| 05 | Dynamic Routing (RIPv2) | ✅ Completed | [Documentation](docs/05-dynamic-routing-ripv2.md) | [Simulation](simulations/05-dynamic-routing-ripv2.pkt) |
+
 **Tamamlanan laboratuvar sayısı: 5**
 
 **Son güncelleme: 14 Aralık 2026**
@@ -92,6 +94,40 @@ Proje, temel yerel ağ iletişiminden çok bölgeli telekomünikasyon omurgalar�
 - Simülatör çökmesi sonrası konfigürasyon kurtarma
 
 ![Lab 04 Static Routing Topology](screenshots/04-static-routing.png)
+
+
+### Lab 05 — Dynamic Routing (RIPv2)
+
+- Üçgen WAN topolojisi
+- RIPv2 dinamik yönlendirme
+- Distance Vector Routing
+- Hop Count ve Administrative Distance
+- Otomatik rota öğrenme
+- Passive-interface yapılandırması
+- Routing table analizi
+- Network Redundancy
+- WAN bağlantı kesintisi simülasyonu
+- Automatic Failover
+- Network Convergence
+- Network Restoration
+- Default Gateway arıza analizi
+
+![Lab 05 Dynamic Routing Topology](screenshots/05-dynamic-routing-ripv2.png)
+
+
+| Lab 05 | Router arayüz doğrulaması | 9/9 başarılı |
+| Lab 05 | Dinamik LAN rota öğrenme | 6/6 başarılı |
+| Lab 05 | RIPv2 yapılandırması | Başarılı |
+| Lab 05 | Uçtan uca iletişim | Başarılı |
+| Lab 05 | Default Gateway arıza çözümü | Başarılı |
+| Lab 05 | WAN kesintisi simülasyonu | Başarılı |
+| Lab 05 | Automatic Failover | Başarılı |
+| Lab 05 | Network Restoration | Başarılı |
+
+
+| Hatalı Default Gateway | PC0 gateway adresinin düzeltilmesi |
+| Dinamik ağda WAN kesintisi | RIPv2 alternatif rota öğrenme ve yakınsama |
+
 
 ## Test ve Doğrulama Sonuçları
 

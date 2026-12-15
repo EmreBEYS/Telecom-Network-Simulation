@@ -1,4 +1,4 @@
-# Lab 03 — Inter-VLAN Routing
+gi# Lab 03 — Inter-VLAN Routing
 
 **Date:** 2026-12-11 | **Platform:** Cisco Packet Tracer | **Validation:** 16/16 scenarios passed (operator-reported)
 
