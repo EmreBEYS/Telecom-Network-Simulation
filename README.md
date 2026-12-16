@@ -38,10 +38,8 @@ Proje, temel yerel ağ iletişiminden çok bölgeli telekomünikasyon omurgalar�
 | 02 | VLAN Segmentation | ✅ Completed | [Documentation](docs/02-vlan-segmentation.md) | [Simulation](simulations/02-vlan-segmentation.pkt) |
 | 03 | Inter-VLAN Routing | ✅ Completed | [Documentation](docs/03-inter-vlan-routing.md) | [Simulation](simulations/03-inter-vlan-routing.pkt) |
 | 04 | Static Routing | ✅ Completed | [Documentation](docs/04-static-routing.md) | [Simulation](simulations/04-static-routing.pkt) |
-
 | 05 | Dynamic Routing (RIPv2) | ✅ Completed | [Documentation](docs/05-dynamic-routing-ripv2.md) | [Simulation](simulations/05-dynamic-routing-ripv2.pkt) |
-
-**Tamamlanan laboratuvar sayısı: 5**
+| 06 | Lab 06 OSPF Topology ✅ Completed | [Documentation](docs/06-ospf-single-area.md) | [Simulation](simulations/06-ospf-single-area.pkt) 
 
 **Son güncelleme: 14 Aralık 2026**
 
@@ -84,7 +82,7 @@ Proje, temel yerel ağ iletişiminden çok bölgeli telekomünikasyon omurgalar�
 
 - Üç router ve üç bölgesel yerel ağ
 - Telekomünikasyon omurga ağı
-- Point-to-point WAN bağlantıları
+- Point-to-point WAN bağlantılarıgi
 - /24 LAN ve /30 WAN adreslendirmesi
 - Statik yönlendirme tabloları
 - Uçtan uca bağlantı testleri
