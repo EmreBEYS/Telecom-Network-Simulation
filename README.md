@@ -39,7 +39,7 @@ Proje, temel yerel ağ iletişiminden çok bölgeli telekomünikasyon omurgalar�
 | 03 | Inter-VLAN Routing | ✅ Completed | [Documentation](docs/03-inter-vlan-routing.md) | [Simulation](simulations/03-inter-vlan-routing.pkt) |
 | 04 | Static Routing | ✅ Completed | [Documentation](docs/04-static-routing.md) | [Simulation](simulations/04-static-routing.pkt) |
 | 05 | Dynamic Routing (RIPv2) | ✅ Completed | [Documentation](docs/05-dynamic-routing-ripv2.md) | [Simulation](simulations/05-dynamic-routing-ripv2.pkt) |
-| 06 | Lab 06 OSPF Topology ✅ Completed | [Documentation](docs/06-ospf-single-area.md) | [Simulation](simulations/06-ospf-single-area.pkt) 
+| 06 | Lab 06 OSPF Topology | ✅ Completed | [Documentation](docs/06-ospf-single-area.md) | [Simulation](simulations/06-ospf-single-area.pkt) 
 
 **Son güncelleme: 14 Aralık 2026**
 
