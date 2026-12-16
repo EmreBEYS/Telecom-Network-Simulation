@@ -1,249 +1,129 @@
 # Telecom Network Simulation
 
-Cisco Packet Tracer kullanılarak telekomünikasyon ağlarının tasarımı, yapılandırılması, yönlendirilmesi, test edilmesi ve ağ arızalarının giderilmesi üzerine geliştirilen uygulamalı ağ mühendisliği projesidir.
+**8 laboratuvar tamamlandı** · Aktif geliştirme · Son güncelleme 16 Aralık 2026
 
-Proje, temel yerel ağ iletişiminden çok bölgeli telekomünikasyon omurgalarına kadar farklı ağ mimarilerini aşamalı olarak ele almaktadır.
+Bu proje, Cisco Packet Tracer üzerinde tek bir yerel ağdan üç yönlendiricili bir WAN omurgasına geçişi adım adım gösterir. Her laboratuvarın teknik belgesinde yapılandırma adımları ve testler, simülasyon dosyasında ise çalıştırılabilir ağ bulunur.
 
-## Proje Amaçları
+Son üç laboratuvarda aynı fiziksel ağ kullanıldı. Lab 05 ve 06’da bir WAN hattı kesildiğinde RIPv2 ve OSPFv2’nin nasıl alternatif yol seçtiği incelendi. Lab 07’de aynı omurga üzerinden üç yerel ağa tek merkezden IP adresi dağıtıldı.
 
-- Telekomünikasyon ağ mimarilerini öğrenmek.
-- Cisco IOS komutlarını uygulamalı olarak kullanmak.
-- IPv4 adreslendirme ve subnetting gerçekleştirmek.
-- VLAN ve ağ segmentasyonu oluşturmak.
-- Statik ve dinamik yönlendirme protokollerini uygulamak.
-- Ağ trafiğini analiz etmek.
-- Ağ arızalarını tespit etmek ve gidermek.
-- Teknik dokümantasyon ve test raporları hazırlamak.
+## Tamamlanan laboratuvarlar
 
-## Geliştirme Ortamı
-
-| Bileşen | Teknoloji |
-|---|---|
-| Ağ simülatörü | Cisco Packet Tracer |
-| İşletim sistemleri | Windows / macOS ARM64 |
-| Router | Cisco 2911 |
-| Switch | Cisco 2960-24TT |
-| Yapılandırma | Cisco IOS CLI |
-| Ağ protokolü | IPv4 |
-| Test araçları | ICMP, Ping, Traceroute |
-| Versiyon kontrolü | Git & GitHub |
-| Dokümantasyon | Markdown |
-
-## Tamamlanan Laboratuvarlar
-
-| Lab | Konu | Durum | Teknik Belge | Simülasyon |
+| Lab | Konu | Uygulama | Teknik belge | Simülasyon |
 |---|---|---|---|---|
-| 00 | Basic LAN Topology | ✅ Completed | [Documentation](docs/00-basic-lan-topology.md) | [Simulation](simulations/00-basic-lan-topology.pkt) |
-| 01 | Inter-Network Routing | ✅ Completed | [Documentation](docs/01-inter-network-routing.md) | [Simulation](simulations/01-inter-network-routing.pkt) |
-| 02 | VLAN Segmentation | ✅ Completed | [Documentation](docs/02-vlan-segmentation.md) | [Simulation](simulations/02-vlan-segmentation.pkt) |
-| 03 | Inter-VLAN Routing | ✅ Completed | [Documentation](docs/03-inter-vlan-routing.md) | [Simulation](simulations/03-inter-vlan-routing.pkt) |
-| 04 | Static Routing | ✅ Completed | [Documentation](docs/04-static-routing.md) | [Simulation](simulations/04-static-routing.pkt) |
-| 05 | Dynamic Routing (RIPv2) | ✅ Completed | [Documentation](docs/05-dynamic-routing-ripv2.md) | [Simulation](simulations/05-dynamic-routing-ripv2.pkt) |
-| 06 | Lab 06 OSPF Topology | ✅ Completed | [Documentation](docs/06-ospf-single-area.md) | [Simulation](simulations/06-ospf-single-area.pkt) 
+| 00 | Basic LAN Topology | Ethernet, ARP, ICMP ve MAC adres tablosu | [Lab 00](docs/00-basic-lan-topology.md) | [.pkt](simulations/00-basic-lan-topology.pkt) |
+| 01 | Inter-Network Routing | Varsayılan ağ geçidi ve doğrudan bağlı ağlar | [Lab 01](docs/01-inter-network-routing.md) | [.pkt](simulations/01-inter-network-routing.pkt) |
+| 02 | VLAN Segmentation | VLAN 10/20/30, access portları, 802.1Q trunk ve izolasyon | [Lab 02](docs/02-vlan-segmentation.md) | [.pkt](simulations/02-vlan-segmentation.pkt) |
+| 03 | Inter-VLAN Routing | Router-on-a-Stick ile VLAN’lar arası yönlendirme | [Lab 03](docs/03-inter-vlan-routing.md) | [.pkt](simulations/03-inter-vlan-routing.pkt) |
+| 04 | Static Routing | Üç bölge arasında statik rotalar ve WAN kesintisi | [Lab 04](docs/04-static-routing.md) | [.pkt](simulations/04-static-routing.pkt) |
+| 05 | Dynamic Routing (RIPv2) | Atlama sayısına göre rota seçimi ve yedek yol | [Lab 05](docs/05-dynamic-routing-ripv2.md) | [.pkt](simulations/05-dynamic-routing-ripv2.pkt) |
+| 06 | Single-Area OSPFv2 | Area 0 komşulukları, rota maliyeti ve hat kurtarma | [Lab 06](docs/06-ospf-single-area.md) | [.pkt](simulations/06-ospf-single-area.pkt) |
+| 07 | Centralized DHCP & DHCP Relay | Üç adres havuzu, iki DHCP aktarıcısı ve altı istemci | [Lab 07](docs/07-dhcp-relay.md) | [.pkt](simulations/07-dhcp-relay.pkt) |
 
-**Son güncelleme: 14 Aralık 2026**
+## Simülasyonları çalıştırma
 
-## Laboratuvar Açıklamaları
+1. Depoyu klonlayın ve Cisco Packet Tracer’ı açın. Lab 06 ve 07 için 8.2.2 sürümü kullanıldı.
+2. Tablodan seçtiğiniz laboratuvarın `simulations/` altındaki `.pkt` dosyasını açın. Aynı adlı teknik belgeyi `docs/` altında bulabilirsiniz.
+3. Yönlendiricilerde `show ip interface brief` ve `show ip route` komutlarıyla arayüzleri ve rotaları kontrol edin. Dinamik yönlendirme kullanılıyorsa rotaların öğrenilmesini bekleyin.
+4. Uç cihazda **Desktop → Command Prompt** üzerinden `ipconfig` ile adresi doğrulayın. Belgedeki hedefleri `ping` ve `tracert` ile test edin.
 
-### Lab 00 — Basic LAN Topology
+## Topolojiler ve deneyler
 
-- Ethernet bağlantıları
-- ARP protokolü
-- ICMP iletişimi
-- MAC adres tablosu
-- Temel switch yapılandırması
+### Lab 04 — Statik yönlendirme
 
-### Lab 01 — Inter-Network Routing
+Üç yönlendirici, /24 yerel ağları /30 noktadan noktaya WAN bağlantıları üzerinden birbirine bağlar. Statik rotalar eklendikten sonra uçtan uca erişim, paketlerin izlediği yol ve hat kesintisinin etkisi test edildi.
 
-- Farklı IPv4 ağları
-- Default gateway
-- Router arayüz yapılandırması
-- Directly connected routes
-- Ağlar arası paket iletimi
+![Lab 04 statik yönlendirme topolojisi](screenshots/04-static-routing.png)
 
-### Lab 02 — VLAN Segmentation
+### Lab 05–07 — Ortak üçgen WAN topolojisi
 
-- VLAN 10, 20 ve 30
-- Access port yapılandırması
-- IEEE 802.1Q trunk
-- Broadcast domain segmentasyonu
-- VLAN izolasyonu
+![Üç yönlendirici, üç anahtar ve altı bilgisayardan oluşan ortak topoloji](screenshots/05-dynamic-routing-ripv2.png)
 
-### Lab 03 — Inter-VLAN Routing
+*Görsel Lab 05’e aittir. Lab 06 ve 07’de fiziksel bağlantılar korunmuştur.*
 
-- Router-on-a-Stick
-- Router subinterfaces
-- VLAN'lar arası iletişim
-- Gateway yapılandırması
-- Trunk bağlantıları
-- VLAN arıza analizi
+#### Lab 05 — RIPv2
 
-### Lab 04 — Static Routing
+RIPv2, üç yerel ağın rotalarını otomatik olarak öğrendi. R1–R3 bağlantısı kesildiğinde trafik R2 üzerinden geçti. Hat geri geldiğinde yönlendiriciler doğrudan yolu yeniden seçti.
 
-- Üç router ve üç bölgesel yerel ağ
-- Telekomünikasyon omurga ağı
-- Point-to-point WAN bağlantılarıgi
-- /24 LAN ve /30 WAN adreslendirmesi
-- Statik yönlendirme tabloları
-- Uçtan uca bağlantı testleri
-- Traceroute analizi
-- WAN bağlantı kesintisi simülasyonu
-- Ağ bağlantısının yeniden sağlanması
-- Simülatör çökmesi sonrası konfigürasyon kurtarma
+#### Lab 06 — OSPFv2 Area 0
 
-![Lab 04 Static Routing Topology](screenshots/04-static-routing.png)
+Üç yönlendirici aynı alanda çalıştı. Her yönlendiricide iki komşu `FULL` durumuna ulaştı. R1’den PC4’e (`192.168.30.10`) yapılan ölçümlerde rota maliyeti ve sonraki atlama birlikte değişti.
 
+| R1–R3 hattı | İzlenen yol | Sonraki atlama | OSPF maliyeti | Ping |
+|---|---|---|---:|---:|
+| Açık | R1 → R3 | 10.0.13.2 | 2 | 5/5 |
+| Kapalı | R1 → R2 → R3 | 10.0.12.2 | 3 | 5/5 |
+| Yeniden açık | R1 → R3 | 10.0.13.2 | 2 | 5/5 |
 
-### Lab 05 — Dynamic Routing (RIPv2)
+İlk normal ping 4/5, tekrarı 5/5 sonuç verdi. Tablodaki ölçümler rota kararlı hâle geldikten sonra alındı. Yakınsama süresi ölçülmedi.
 
-- Üçgen WAN topolojisi
-- RIPv2 dinamik yönlendirme
-- Distance Vector Routing
-- Hop Count ve Administrative Distance
-- Otomatik rota öğrenme
-- Passive-interface yapılandırması
-- Routing table analizi
-- Network Redundancy
-- WAN bağlantı kesintisi simülasyonu
-- Automatic Failover
-- Network Convergence
-- Network Restoration
-- Default Gateway arıza analizi
+#### Lab 07 — Merkezi DHCP ve DHCP Relay
 
-![Lab 05 Dynamic Routing Topology](screenshots/05-dynamic-routing-ripv2.png)
+R1, üç ağın DHCP sunucusudur. R2 ve R3, kendi LAN arayüzlerindeki `ip helper-address 192.168.10.1` ayarıyla DHCP isteklerini R1’e iletir. Her /24 ağda .100 ile .200 arasındaki 101 adres dağıtıma ayrıldı.
 
+| Havuz | İstemciler | Ağ geçidi | Testte kiralanan adresler |
+|---|---|---|---|
+| LAN10 | PC0, PC1 | 192.168.10.1 | 192.168.10.100 ve 192.168.10.101 |
+| LAN20 | PC2, PC3 | 192.168.20.1 | 192.168.20.100 ve 192.168.20.101 |
+| LAN30 | PC4, PC5 | 192.168.30.1 | 192.168.30.100 ve 192.168.30.101 |
 
-| Lab 05 | Router arayüz doğrulaması | 9/9 başarılı |
-| Lab 05 | Dinamik LAN rota öğrenme | 6/6 başarılı |
-| Lab 05 | RIPv2 yapılandırması | Başarılı |
-| Lab 05 | Uçtan uca iletişim | Başarılı |
-| Lab 05 | Default Gateway arıza çözümü | Başarılı |
-| Lab 05 | WAN kesintisi simülasyonu | Başarılı |
-| Lab 05 | Automatic Failover | Başarılı |
-| Lab 05 | Network Restoration | Başarılı |
+R1’in kiralama tablosunda altı otomatik kayıt görüldü. PC0’dan hem `192.168.20.100` hem de `192.168.30.100` hedefine ilk denemede 3/4, tekrarda 4/4 yanıt alındı. İlk kayıpların nedeni belirlenmedi. Yeniden açılışta adresler istek sırasına göre değişebilir.
 
+## Test ve doğrulama özeti
 
-| Hatalı Default Gateway | PC0 gateway adresinin düzeltilmesi |
-| Dinamik ağda WAN kesintisi | RIPv2 alternatif rota öğrenme ve yakınsama |
-
-
-## Test ve Doğrulama Sonuçları
-
-| Laboratuvar | Test kapsamı | Sonuç |
+| Lab | Test kapsamı | Sonuç |
 |---|---|---|
-| Lab 00 | LAN, ARP ve ICMP iletişimi | Başarılı |
-| Lab 01 | Ağlar arası yönlendirme | Başarılı |
-| Lab 02 | VLAN iletişimi ve izolasyonu | Başarılı |
-| Lab 03 | Gateway, VLAN iletişimi ve traceroute | 16/16 başarılı |
-| Lab 04 | Statik yönlendirme | 6/6 başarılı |
-| Lab 04 | Uçtan uca ping testleri | 15/15 başarılı |
-| Lab 04 | Traceroute | Başarılı |
-| Lab 04 | WAN kesintisi simülasyonu | Başarılı |
-| Lab 04 | Ağ restorasyonu | Başarılı |
-| Lab 04 | Konfigürasyon kurtarma | Başarılı |
+| 00 | LAN, ARP ve ICMP | Başarılı |
+| 01 | Ağlar arası yönlendirme | Başarılı |
+| 02 | VLAN içi iletişim ve VLAN izolasyonu | Başarılı |
+| 03 | Ağ geçidi, VLAN’lar arası erişim ve traceroute | 16/16 |
+| 04 | Statik rotalar ve uçtan uca ping | 6/6 rota, 15/15 ping |
+| 04 | Traceroute, hat kesintisi, bağlantı ve yapılandırma kurtarma | Başarılı |
+| 05 | Arayüzler ve RIPv2 ile öğrenilen uzak LAN rotaları | 9/9 arayüz, 6/6 rota |
+| 05 | Uçtan uca erişim, yedek yola geçiş ve geri dönüş | Başarılı |
+| 06 | OSPF komşulukları ve R1–R3 kesintisi | Her yönlendiricide 2 FULL komşu, maliyet 2 → 3 → 2 |
+| 07 | DHCP kiralamaları ve uzak ağlara erişim | 6/6 istemci, iki hedefte de tekrarda 4/4 ping |
 
-Lab 00 ve Lab 01 için ayrıntılı sayısal test kayıtlarının tamamlanması gerekmektedir. Kaydedilen simülasyon dosyalarının bağımsız yeniden açılış testleri ayrıca gerçekleştirilebilir.
+Lab 00 ve 01 için ayrıntılı sayısal kayıtlar eksiktir. Tüm simülasyonların bağımsız yeniden açılış testleri henüz tamamlanmadı.
 
-## Ağ Arıza Analizi
+## Ağ arıza analizi
 
-Proje kapsamında yalnızca çalışan ağ topolojileri oluşturulmamış, aynı zamanda çeşitli ağ sorunları incelenerek çözülmüştür.
-
-| Problem | Çözüm |
+| Belirti veya senaryo | Uygulanan işlem |
 |---|---|
-| Hatalı VLAN port ataması | Access port yapılandırmasının düzeltilmesi |
-| Eksik default gateway | Uç cihaz IP yapılandırmasının düzeltilmesi |
-| Geçersiz IOS komutu | Doğru cihaz ve CLI modunun kullanılması |
-| Statik rota kaybı | Yönlendirme tablolarının yeniden yapılandırılması |
-| WAN bağlantı kesintisi | Arayüz ve yönlendirme tablosu analizi |
-| Simülatör çökmesi | Konfigürasyon doğrulama ve kurtarma |
+| Hatalı VLAN port ataması | Access portu doğru VLAN’a atandı. |
+| Eksik veya hatalı ağ geçidi | Uç cihazın IP ayarları kontrol edildi. Lab 05’te PC0’ın ağ geçidi düzeltildi. |
+| Geçersiz IOS komutu | Cihaz türü ve CLI modu kontrol edildi. |
+| Simülatör çökmesi sonrası rota kaybı | Arayüzler ve statik rotalar yeniden yapılandırıldı. |
+| R1–R3 bağlantısının kesilmesi | Lab 05 ve 06’da R2 üzerinden erişim ve hat açıldığında doğrudan rotaya dönüş doğrulandı. |
+| DHCP seçildikten sonra eski statik adresin görünmesi | PC0’da önce Static, sonra DHCP seçilerek istek yenilendi. R1’in kiralama tablosu kontrol edildi. |
 
-## Kullanılan Cisco IOS Komutları
+## Cisco IOS doğrulama komutları
 
-```cisco
-show ip interface brief
-show ip route
-show running-config
-show startup-config
-show vlan brief
-show interfaces trunk
-show mac address-table
-ip route
-shutdown
-no shutdown
-write memory
-```
+| Kontrol | Komutlar |
+|---|---|
+| Arayüzler ve rotalar | `show ip interface brief`, `show ip route` |
+| Çalışan ve kayıtlı yapılandırma | `show running-config`, `show startup-config` |
+| Anahtarlama ve VLAN | `show mac address-table`, `show vlan brief`, `show interfaces trunk` |
+| Dinamik yönlendirme | `show ip protocols`, `show ip route rip` |
+| OSPF | `show ip ospf neighbor`, `show ip route ospf` |
+| DHCP | `show ip dhcp pool`, `show ip dhcp binding` |
 
-## Proje Dizin Yapısı
+## Geliştirme ortamı ve depo yapısı
 
-```text
-Telecom-Network-Simulation/
-├── docs/
-│   ├── 00-basic-lan-topology.md
-│   ├── 01-inter-network-routing.md
-│   ├── 02-vlan-segmentation.md
-│   ├── 03-inter-vlan-routing.md
-│   └── 04-static-routing.md
-│
-├── screenshots/
-│
-├── simulations/
-│   ├── 00-basic-lan-topology.pkt
-│   ├── 01-inter-network-routing.pkt
-│   ├── 02-vlan-segmentation.pkt
-│   ├── 03-inter-vlan-routing.pkt
-│   └── 04-static-routing.pkt
-│
-└── README.md
-```
+Cisco Packet Tracer üzerinde Cisco 2911 yönlendiriciler ve Cisco 2960-24TT anahtarlar kullanılır. Yapılandırmalar Cisco IOS CLI ile yapılır. Proje Windows ve macOS ARM64 ortamlarında geliştirilir ve Git ile sürümlenir.
 
-## Laboratuvarların Çalıştırılması
+| Konum | İçerik |
+|---|---|
+| [docs/](docs/) | Laboratuvarlara göre adres planları, komutlar ve test kayıtları |
+| [simulations/](simulations/) | Lab 00–07 için sekiz Packet Tracer dosyası |
+| [screenshots/](screenshots/) | Topoloji görselleri |
 
-1. Cisco Packet Tracer uygulamasını kurun.
-2. GitHub deposunu bilgisayarınıza klonlayın.
-3. `simulations` klasöründen ilgili `.pkt` dosyasını açın.
-4. `docs` klasöründeki teknik dokümantasyonu inceleyin.
-5. Router ve switch yapılandırmalarını doğrulayın.
-6. Ping ve traceroute testlerini gerçekleştirin.
+## Planlanan çalışmalar
 
-## Kazanılan Teknik Yetkinlikler
-
-- Network Engineering
-- Telecommunications Fundamentals
-- Network Topology Design
-- IPv4 Addressing & Subnetting
-- Cisco IOS Configuration
-- Layer 2 Switching
-- Layer 3 Routing
-- VLAN & Trunk Configuration
-- Static Routing
-- Network Troubleshooting
-- Network Failure Analysis
-- Configuration Recovery
-- Technical Documentation
-- Git Version Control
-
-## Gelecek Geliştirmeler
-
-- Dynamic Routing
-- RIP
-- OSPF
-- DHCP
-- DNS
-- NAT/PAT
-- Access Control Lists
-- Network Security
-- VoIP
-- Network Redundancy
-- Integrated Telecommunications Network
+- DNS ile ad çözümleme ve NAT/PAT ile adres çevirisi
+- Erişim kontrol listeleri (ACL) ve ağ güvenliği
+- VoIP ve gelişmiş ağ yedekliliği
+- Entegre telekomünikasyon ağı
 
 ## Geliştirici
 
-**Emre Kul**
-
-Computer Engineering — İnönü University
-
-GitHub: [EmreBEYS](https://github.com/EmreBEYS)
-
-## Project Status
-
-🟢 Active Development
+[Emre Kul](https://github.com/EmreBEYS) · İnönü Üniversitesi, Bilgisayar Mühendisliği
