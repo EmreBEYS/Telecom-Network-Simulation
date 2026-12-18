@@ -1,10 +1,10 @@
 # Telecom Network Simulation
 
-**8 laboratuvar tamamlandı** · Aktif geliştirme · Son güncelleme 16 Aralık 2026
+**9 laboratuvar tamamlandı** · Aktif geliştirme · Son güncelleme 18 Aralık 2026
 
 Bu proje, Cisco Packet Tracer üzerinde tek bir yerel ağdan üç yönlendiricili bir WAN omurgasına geçişi adım adım gösterir. Her laboratuvarın teknik belgesinde yapılandırma adımları ve testler, simülasyon dosyasında ise çalıştırılabilir ağ bulunur.
 
-Son üç laboratuvarda aynı fiziksel ağ kullanıldı. Lab 05 ve 06’da bir WAN hattı kesildiğinde RIPv2 ve OSPFv2’nin nasıl alternatif yol seçtiği incelendi. Lab 07’de aynı omurga üzerinden üç yerel ağa tek merkezden IP adresi dağıtıldı.
+Lab 05–07 arasında aynı fiziksel ağ kullanıldı. Lab 05 ve 06’da bir WAN hattı kesildiğinde RIPv2 ve OSPFv2’nin nasıl alternatif yol seçtiği incelendi. Lab 07’de aynı omurga üzerinden üç yerel ağa tek merkezden IP adresi dağıtıldı. Lab 08’de LAN10’a bir DNS ve HTTP sunucusu eklendi.
 
 ## Tamamlanan laboratuvarlar
 
@@ -18,10 +18,11 @@ Son üç laboratuvarda aynı fiziksel ağ kullanıldı. Lab 05 ve 06’da bir WA
 | 05 | Dynamic Routing (RIPv2) | Atlama sayısına göre rota seçimi ve yedek yol | [Lab 05](docs/05-dynamic-routing-ripv2.md) | [.pkt](simulations/05-dynamic-routing-ripv2.pkt) |
 | 06 | Single-Area OSPFv2 | Area 0 komşulukları, rota maliyeti ve hat kurtarma | [Lab 06](docs/06-ospf-single-area.md) | [.pkt](simulations/06-ospf-single-area.pkt) |
 | 07 | Centralized DHCP & DHCP Relay | Üç adres havuzu, iki DHCP aktarıcısı ve altı istemci | [Lab 07](docs/07-dhcp-relay.md) | [.pkt](simulations/07-dhcp-relay.pkt) |
+| 08 | DNS ve HTTP | DHCP ile DNS dağıtımı ve üç LAN’dan ad çözümleme | [Lab 08](docs/08-dns.md) | [.pkt](simulations/08-dns.pkt) |
 
 ## Simülasyonları çalıştırma
 
-1. Depoyu klonlayın ve Cisco Packet Tracer’ı açın. Lab 06 ve 07 için 8.2.2 sürümü kullanıldı.
+1. Depoyu klonlayın ve Cisco Packet Tracer’ı açın. Lab 06, 07 ve 08 için 8.2.2 sürümü kullanıldı.
 2. Tablodan seçtiğiniz laboratuvarın `simulations/` altındaki `.pkt` dosyasını açın. Aynı adlı teknik belgeyi `docs/` altında bulabilirsiniz.
 3. Yönlendiricilerde `show ip interface brief` ve `show ip route` komutlarıyla arayüzleri ve rotaları kontrol edin. Dinamik yönlendirme kullanılıyorsa rotaların öğrenilmesini bekleyin.
 4. Uç cihazda **Desktop → Command Prompt** üzerinden `ipconfig` ile adresi doğrulayın. Belgedeki hedefleri `ping` ve `tracert` ile test edin.
@@ -82,6 +83,7 @@ R1’in kiralama tablosunda altı otomatik kayıt görüldü. PC0’dan hem `192
 | 05 | Uçtan uca erişim, yedek yola geçiş ve geri dönüş | Başarılı |
 | 06 | OSPF komşulukları ve R1–R3 kesintisi | Her yönlendiricide 2 FULL komşu, maliyet 2 → 3 → 2 |
 | 07 | DHCP kiralamaları ve uzak ağlara erişim | 6/6 istemci, iki hedefte de tekrarda 4/4 ping |
+| 08 | www.telekom.test üzerinden erişim | PC0, PC2 ve PC4 toplam 12/12 ping, PC4 HTTP başarılı |
 
 Lab 00 ve 01 için ayrıntılı sayısal kayıtlar eksiktir. Tüm simülasyonların bağımsız yeniden açılış testleri henüz tamamlanmadı.
 
@@ -114,12 +116,12 @@ Cisco Packet Tracer üzerinde Cisco 2911 yönlendiriciler ve Cisco 2960-24TT ana
 | Konum | İçerik |
 |---|---|
 | [docs/](docs/) | Laboratuvarlara göre adres planları, komutlar ve test kayıtları |
-| [simulations/](simulations/) | Lab 00–07 için sekiz Packet Tracer dosyası |
+| [simulations/](simulations/) | Lab 00–08 için dokuz Packet Tracer dosyası |
 | [screenshots/](screenshots/) | Topoloji görselleri |
 
 ## Planlanan çalışmalar
 
-- DNS ile ad çözümleme ve NAT/PAT ile adres çevirisi
+- NAT/PAT ile adres çevirisi
 - Erişim kontrol listeleri (ACL) ve ağ güvenliği
 - VoIP ve gelişmiş ağ yedekliliği
 - Entegre telekomünikasyon ağı
